@@ -1,75 +1,91 @@
-# React + TypeScript + Vite
+# LOL Generator - React + TypeScript
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Author
 
-Currently, two official plugins are available:
+**Víctor Chen**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Assignment
 
-## React Compiler
+**CE9.2 - LOL Generator using React**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Subject:** DWEC
 
-## Expanding the ESLint configuration
+## Description
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+LOL Generator is a web application developed using React, TypeScript and Vite.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The application uses the JokeAPI to retrieve random jokes divided into two parts: a setup and a punchline.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Users can request a new joke by clicking the "Get Joke" button. The first part of the joke is displayed, and the punchline remains hidden until the user clicks "Reveal Punchline".
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+After revealing the punchline, a random GIF is displayed to make the experience more entertaining.
 
+The application also includes error handling to display a message and a GIF if the API request fails.
+
+### Technologies used
+
+- React
+- TypeScript
+- Vite
+- CSS
+- JokeAPI
+
+### Project structure
+
+The project follows the Atomic Design principles to organize reusable components.
+
+- **Atoms:** Basic components, such as buttons.
+- **Molecules:** Components that combine smaller elements, such as the joke result.
+- **Organisms:** Larger components that manage the main application functionality.
+
+API requests are separated into a dedicated service file inside the `services` directory.
+
+## Installation and execution
+
+### Requirements
+
+- Node.js
+- npm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/jeatzr/lol-generator-react.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Navigate to the project directory:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd lol-generator-react
 ```
+
+Install the dependencies:
+
+```bash
+npm install
+```
+
+### Run the development server
+
+Start the Vite development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL provided by Vite in your browser.
+
+### Build the project
+
+To generate the production version:
+
+```bash
+npm run build
+```
+
+## Links
+
+- **GitHub Repository:** https://github.com/CVZiMo/Chen-Victor---DWEC---CE9.2-LOL-generator-using-React
+- **GitHub Pages:** https://cvzimo.github.io/Chen-Victor---DWEC---CE9.2-LOL-generator-using-React/
