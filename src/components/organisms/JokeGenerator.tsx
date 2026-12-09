@@ -74,14 +74,14 @@ function JokeGenerator() {
 
             <h1>LOL Generator</h1>
 
-            {/* Button to request a new joke. */}
+            {/*request a new joke. */}
             <Button
                 text={loading ? "Loading..." : "Get Joke"}
                 onClick={handleNewJoke}
                 disabled={loading}
             />
 
-            {/* Display the joke when one is available. */}
+            {/* Display the joke when available. */}
             {joke !== null && (
                 <JokeResult
                     joke={joke}
@@ -91,7 +91,6 @@ function JokeGenerator() {
                 />
             )}
 
-            {/* Display an error message if the API request fails. */}
             {error && (
                 <div id="error">
                     <p>Something went wrong with the connection, it's no joke :(</p>

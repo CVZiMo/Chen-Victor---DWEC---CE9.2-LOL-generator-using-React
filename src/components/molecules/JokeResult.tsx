@@ -15,16 +15,16 @@ function JokeResult({ joke, punchline, gif, onReveal }: JokeResultProps) {
     return (
         <div id="result">
 
-            {/* Display the first part of the joke. */}
+            {/* first part of the joke. */}
             <p id="setup-container">{joke.setup}</p>
 
-            {/* Button to reveal the punchline. */}
+            {/*reveal the punchline. */}
             <Button
                 text="Reveal Punchline"
                 onClick={onReveal}
             />
 
-            {/* Display the punchline and a random GIF when available. */}
+            {/*unchline and random GIF when available. */}
             {punchline !== "" && (
                 <div className="punch-container">
                     <p>{punchline}</p>
